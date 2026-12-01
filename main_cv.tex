@@ -22,139 +22,131 @@
  
 \documentclass{resume} % Use the custom resume.cls style 
 \usepackage[dvipsnames]{xcolor}
-\usepackage[left=0.4 in,top=0.3 in,right=0.4 in,bottom=0.3in]{geometry} % Document margins
+\usepackage{microtype}
+\usepackage{needspace}
+\usepackage[a4paper,left=0.65in,right=0.65in,top=0.55in,bottom=0.55in]{geometry} % Document margins
 \newcommand{\tab}[1]{\hspace{.2667\textwidth}\rlap{#1}}
 \newcommand{\itab}[1]{\hspace{0em}\rlap{#1}}
 \name{Zhengrong Liu} % Your name 
 \address{+86 15181359504 \\ lzr031922@gmail.com} % Your phone number and email
 
 \definecolor{TsinghuaPurple}{cmyk}{0.58,0.90,0,0}
-\renewenvironment{rSection}[1]{
-\sectionskip
-\textcolor{TsinghuaPurple}{\MakeUppercase{#1}}
-\sectionlineskip
-\hrule
-\begin{list}{}{
-%\setlength{\leftmargin}{1.5em}
-\setlength{\leftmargin}{0em}
+% Formatting is local to this English CV; resume.cls is shared with the Chinese CV.
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{1.5em}
+\clubpenalty=10000
+\widowpenalty=10000
+\renewcommand{\namesize}{\LARGE}
+\renewcommand{\nameskip}{\medskip}
+\renewcommand{\addressskip}{\smallskip}
+\renewenvironment{rSection}[1]{%
+  \par\addvspace{10pt}%
+  \Needspace{4\baselineskip}%
+  {\color{TsinghuaPurple}\bfseries\small\MakeUppercase{#1}}\par\nobreak
+  \vspace{3pt}\hrule\nobreak
+  \begin{list}{}{%
+    \setlength{\leftmargin}{0pt}%
+    \setlength{\rightmargin}{0pt}%
+    \setlength{\topsep}{5pt}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\parsep}{5pt}%
+    \setlength{\itemsep}{0pt}%
+  }%
+  \item[]\ignorespaces
+}{%
+  \end{list}%
 }
-\item[]
-}{
-\end{list}
+\renewenvironment{rSubsection}[4]{%
+  \par\vspace{3pt}%
+  {\bfseries #1}\hfill #2\par\nobreak
+  \ifthenelse{\equal{#3}{}}{}{%
+    {\small\itshape #3\hfill #4}\par\nobreak
+  }%
+  \begin{list}{\textbullet}{%
+    \setlength{\leftmargin}{1.15em}%
+    \setlength{\labelwidth}{0.65em}%
+    \setlength{\labelsep}{0.5em}%
+    \setlength{\topsep}{4pt}%
+    \setlength{\partopsep}{0pt}%
+    \setlength{\itemsep}{3pt}%
+    \setlength{\parsep}{0pt}%
+  }%
+}{%
+  \end{list}%
 }
 
-
-\begin{document}  
-
-%----------------------------------------------------------------------------------------
-%	EDUCATION SECTION
-%----------------------------------------------------------------------------------------
+\begin{document}
 
 \begin{rSection}{Education \& Experience}
+\textbf{Startorus Fusion} \hfill \textit{Jul. 2024 -- Present} \\
+Algorithm Engineer; Project Manager (until Aug. 2026), Department of Physics and Control
 
-{\bf Startorus Fusion} \hfill \textit{Jul. 2024 - Present}
-\\
-Algorithm Engineer \& Project Manager, Department of Plasma Control
-\\ $\circ$ Research: Multi-configuration equilibrium reconstruction; Control algorithm development; Magnetic control experiments
-\\ $\circ$ Management: Device design; Control algorithm development; Plasma control system development
+\textbf{Tsinghua University} \hfill \textit{Sept. 2021 -- Jun. 2024} \\
+Master's degree \hfill GPA: 3.70/4.00 \\
+Major: Nuclear Science and Technology \\
+Supervisor: Prof. Zhe Gao \\
+Thesis: Numerical Study of Local Parametric Decay Instability by Lower Hybrid Waves \\
+Core Courses: High Temperature Plasma Physics, Principles of High Temperature Plasma Diagnostics \\
+Honors: Second-Class Comprehensive Scholarship (2022, 2023).
 
-{\bf Tsinghua University} \hfill {\bf GPA: 3.70/4.00}
-\\ 
-{Major: Nuclear Science and Technology} (Numerical simulation of MCF plasma)  \hfill \textit{Sept. 2021 - Jun. 2024}
-\\
-Thesis: Numerical Study of Local Parametric Decay Instability by Lower Hybrid Waves  
-\\ $\circ$ Core Courses: High Temperature Plasma Physics, Principles of High Temperature Plasma Diagnostics
-
-{\bf Sichuan University} \hfill  {\bf GPA: 3.75/4.00}
-\\ 
-{Major: Nuclear Engineering and Technology} \hfill \textit{Sept. 2017 - Jun. 2021}
-\\
-Thesis: Effect of Bootstrap Current on Particles’ Trajectories in Tokamak
-\\ $\circ$ Core Courses: Electromagnetism and Electrodynamics, Atomic Physics and Quantum Physics, Computational Physics, Methods of Mathematical Physics, Nuclear Electronics(including experiment), Radiation Detection and Measurement(including experiment), Plasma Physics, Basic Fusion Physics
-%Minor in Linguistics \smallskip \\
-%Member of Eta Kappa Nu \\
-%Member of Upsilon Pi Epsilon \\
-
-
-\end{rSection} 
-
-%----------------------------------------------------------------------------------------
-%	TECHNICAL STRENGTHS SECTION
-%----------------------------------------------------------------------------------------
-
-\begin{rSection}{RESEARCH INTERESTS}
-
-Real-time control of plasma shape and kinetic profiles in tokamaks, bridging theory and experiment through an automated closed-loop design--experiment--analysis--optimization platform.
+\textbf{Sichuan University} \hfill \textit{Sept. 2017 -- Jun. 2021} \\
+Bachelor's degree \hfill GPA: 3.75/4.00 \\
+Major: Nuclear Engineering and Nuclear Technology \\
+Thesis: Effect of Bootstrap Current on Particles' Trajectories in Tokamak \\
+Core Courses: Electromagnetism and Electrodynamics, Atomic Physics and Quantum Physics, Computational Physics, Methods of Mathematical Physics, Nuclear Electronics (including experiment), Radiation Detection and Measurement (including experiment), Plasma Physics, Basic Fusion Physics \\
+Honors: National Encouragement Scholarship; University Outstanding Student (both 2018--2020).
 \end{rSection}
 
-%-------------------------------------------------------------------------------
-%	PROJECTS
+\begin{rSection}{Research Interests}
+Advanced physics-based real-time reconstruction and control of plasma shape and kinetic profiles in tokamaks, bridging theory and experiment through an automated closed-loop design--experiment--analysis--optimization platform.
+\end{rSection}
 
-\begin{rSection}{RESEARCH Experience}
+\begin{rSection}{Research Experience}
+\begin{minipage}[t]{\linewidth}
+\textbf{Startorus Fusion} \hfill \textit{Jul. 2024 -- Present} \\
+\textit{Department of Physics and Control}
 
-\begin{rSubsection}{Equilibrium Reconstruction Algorithm and Magnetic Control of Plasma Shape on the Spherical Tokamak SUNIST-2}{Jul. 2024 - Present}{Department of Plasma Control, Startorus Fusion}{}
-
-\item Developed the equilibrium reconstruction algorithm for doublet / droplet plasma configurations
-\item Developed the first real-time equilibrium reconstruction algorithm over a $33 \times 65$ grid with 118 magnetic diagnostics, achieving $\sim$200 $\mu$s per reconstruction cycle
-\item Realized preliminary magnetic control of plasma shape based on the reconstructed equilibrium
-\item Contributed to device design and led control-algorithm development within the plasma control team, coordinating the workflow from modeling to real-time implementation
-
+\begin{rSubsection}{Equilibrium Reconstruction and Plasma Shape Control}{}{SUNIST-2 Spherical Tokamak --- Algorithm Development, Operations \& Maintenance, and Control Experiments}{}
+\item Developed equilibrium reconstruction algorithms for doublet and droplet plasma configurations.
+\item Developed rtERST, the first real-time equilibrium reconstruction code for SUNIST-2, achieving approximately $200\,\mu\mathrm{s}$ per cycle on a $33 \times 65$ grid using measurements from 96 real-time diagnostic channels.
+\item Developed and implemented PID-based isoflux shape control using rtERST outputs, demonstrating preliminary plasma boundary control in divertor plasmas on SUNIST-2.
 \end{rSubsection}
+\end{minipage}\par\addvspace{8pt}
 
-%------------------------------------------------
+\begin{minipage}[t]{\linewidth}
+\textbf{Tsinghua University} \hfill \textit{Sept. 2021 -- Jun. 2024} \\
+\textit{SUNIST Laboratory, Department of Engineering Physics}
 
-\begin{rSubsection}{Numerical Study of Local Parametric Decay Instability by Lower Hybrid Waves}{Sept. 2021 - Jun. 2024}{Department of Engineering Physics, Tsinghua University}{}
-
-\item Conducted numerical simulation of magnetically confined fusion (MCF) plasma to study local parametric decay instability (PDI) excited by lower hybrid waves
-\item Investigated wave heating and current drive mechanisms relevant to tokamak plasma
-\item Implemented the numerical models and data analysis in Matlab / Python
-
+\begin{rSubsection}{Lower Hybrid Wave's Local Parametric Decay Instability}{}{Thesis Research}{}
+\item Numerically investigated local parametric decay instability driven by lower hybrid waves by solving nonlinear dispersion relations.
+\item Investigated the effects of plasma conditions and pump-wave parameters on instability growth rates, with particular attention to ion-sound and ion-cyclotron quasi-mode decay channels.
 \end{rSubsection}
+\end{minipage}\par\addvspace{8pt}
 
-%-------------------------------------------------
+\begin{minipage}[t]{\linewidth}
+\textbf{Sichuan University} \hfill \textit{Sept. 2020 -- Jun. 2021} \\
+\textit{College of Physics}
 
-\begin{rSubsection}{Effect of Bootstrap Current on Particles' Trajectories in Tokamak}{Sept. 2020 - Jun. 2021}{College of Physics, Sichuan University}{}
-
-\item Analyzed the influence of bootstrap current on charged-particle orbits in a tokamak magnetic configuration
-\item Performed numerical computation of particle trajectories under equilibrium magnetic fields
-
+\begin{rSubsection}{Single-Particle Orbits under Different Current Density Profiles}{}{Thesis Research}{}
+\item Simulated single-particle orbits in tokamak magnetic fields to compare particle trapping and losses under three current density profiles.
 \end{rSubsection}
-
+\end{minipage}\par\addvspace{8pt}
 \end{rSection}
 
-%--------------------------------------------------------------------------------------
-%   Research Publications 
-%--------------------------------------------------------------------------------------
-\begin{rSection}{Research Publications} \itemsep -3pt
+\begin{rSection}{Publications}
+Z.C. Song, \textbf{Z.R. Liu}, Z.B. Cheng, et al., ``Preliminary progress of magnetic plasma control for the SUNIST-2 spherical tokamak,'' \textit{Plasma Physics and Controlled Fusion} \textbf{67}, 115002 (2025). \par
 
-{\textbf{Z.R. Liu}, Z.C. Song, Z.B. Cheng, et al., ``\textit{The First Real-Time Equilibrium Reconstruction Algorithm and Preliminary Magnetic Control of Plasma Shape on the Spherical Tokamak SUNIST-2}'', Plasma Physics and Controlled Fusion (\textit{to be submitted before Aug. 15, 2026})} \\[4pt]
+Z. Gao, Z.H. Su, \textbf{Z.R. Liu}, Z.K. Huang, J.Y. Han, Z.Y. Liu, ``Kinetic theory of parametric instabilities in magnetized plasmas and its application to analyzing decay waves during the injection of lower hybrid waves,'' \textit{Nuclear Fusion} \textbf{65}, 046033 (2025). \par
 
-{Z.C. Song, \textbf{Z.R. Liu}, Z.B. Cheng, et al., ``\textit{Preliminary progress of magnetic plasma control for the SUNIST-2 spherical tokamak}'', Plasma Physics and Controlled Fusion \textbf{67}, 115002} \hfill 2025 \\[4pt]
-
-{Z. Gao, Z.H. Su, \textbf{Z.R. Liu}, Z.K. Huang, J.Y. Han, Z.Y. Liu, ``\textit{Kinetic theory of parametric instabilities in magnetized plasmas and its application to analyzing decay waves during the injection of lower hybrid waves}'', Nuclear Fusion \textbf{65}, 046033} \hfill 2025 \\[4pt]
-
-{T.Z. Chang, Z.C. Lei, M.H. Yang, Y.H. Luo, Z.B. Cheng, Z.C. Song, \textbf{Z.R. Liu}, J.R. Wang, B.B. Wang, R. Chen, Y. Tan, ``\textit{First results of lithium coating experiments in the SUNIST-2 spherical tokamak}'', Plasma Physics and Controlled Fusion \textbf{67}, 075023} \hfill 2025 \\
-
+T.Z. Chang, Z.C. Lei, M.H. Yang, Y.H. Luo, Z.B. Cheng, Z.C. Song, \textbf{Z.R. Liu}, J.R. Wang, B.B. Wang, R. Chen, Y. Tan, ``First results of lithium coating experiments in the SUNIST-2 spherical tokamak,'' \textit{Plasma Physics and Controlled Fusion} \textbf{67}, 075023 (2025).
 \end{rSection}
 
-%--------------------------------------------------------------------------------------
-%   Skills
-%--------------------------------------------------------------------------------------
-\begin{rSection}{Skills}
-
-
-\begin{tabular}{ @{} >{\bfseries}l @{\hspace{6ex}} l }
-Programming Languages & Matlab, Python\\
-\end{tabular}
+\begin{rSection}{Additional Manuscript}
+\textbf{Z.R. Liu}, Z.C. Song, Z.B. Cheng, et al., ``The First Real-Time Equilibrium Reconstruction Algorithm and Preliminary Magnetic Control of Plasma Shape on the Spherical Tokamak SUNIST-2.'' \textit{Submission planned before December 1, 2026.}
 \end{rSection}
 
-%---------------------------------------------------------------------------------
-%  DECLARATION
-%--------------------------------------------------------------------------------
+\begin{rSection}{Technical Skills}
+\textbf{Programming:} MATLAB, Python.
+\end{rSection}
 
-%\begin{rSection}{ Declaration  } \itemsep -3pt        
-
-%\item I hereby declare that all the details furnished above are true to the %best of my knowledge and belief.   
-  
-%\end{rSection}
 \end{document}
