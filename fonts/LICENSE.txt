@@ -1,0 +1,7 @@
+Original Fandol fonts; only CFF ROS encoding changed to Adobe/Identity. Glyphs and metrics unchanged.
+
+Copyright © 2012-2013, the Fandol team.
+
+
+
+http://www.gnu.org/licenses/licenses.html

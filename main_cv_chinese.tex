@@ -22,13 +22,34 @@
 %----------------------------------------------------------------------------------------
 
 \documentclass{resume}
-\usepackage[UTF8,fontset=fandol]{ctex} % Use the custom resume.cls style
+\usepackage[UTF8,fontset=none]{ctex}
+% Original Fandol faces, with Identity encoding for self-contained PDF mappings.
+\setCJKmainfont[Path=fonts/,BoldFont=FandolSong-Bold.otf,ItalicFont=FandolKai-Regular.otf]{FandolSong-Regular.otf}
 \usepackage[dvipsnames]{xcolor}
+\usepackage{graphicx}
+\usepackage{needspace}
 \usepackage[left=0.4 in,top=0.3 in,right=0.4 in,bottom=0.3in]{geometry} % Document margins
 \newcommand{\tab}[1]{\hspace{.2667\textwidth}\rlap{#1}}
 \newcommand{\itab}[1]{\hspace{0em}\rlap{#1}}
 \name{刘正蓉} % Your name
 \address{+86 15181359504 \\ lzr031922@gmail.com} % Your phone number and email
+
+% Photo header for the Chinese CV only; replace the placeholder image as needed.
+\renewcommand{\printname}{%
+  \noindent\begin{minipage}[c]{\dimexpr\linewidth-31mm\relax}
+    {\color{TsinghuaPurple}\namesize\bfseries 刘正蓉}\par
+    \vspace{4pt}
+    \begin{tabular}{@{}p{58mm}@{\hspace{4mm}}l@{}}
+      出生日期：1999年3月19日 & 民族：汉族 \\
+      籍贯：四川广元 & 政治面貌：中共党员 \\
+      电话：+86 15181359504 & 邮箱：lzr031922@gmail.com
+    \end{tabular}
+  \end{minipage}\hfill%
+  \begin{minipage}[c]{25mm}
+    \includegraphics[width=25mm,height=35mm]{images/photo-placeholder.png}
+  \end{minipage}\par
+}
+\renewcommand{\printaddress}[1]{}
 
 \definecolor{TsinghuaPurple}{cmyk}{0.58,0.90,0,0}
 \renewenvironment{rSection}[1]{
@@ -53,14 +74,14 @@
 物理与控制部：算法工程师，部门项目经理(至2026.08)
 
 \textbf{清华大学} \hfill \textit{2021年9月 -- 2024年6月} \\
-硕士 \hfill GPA：3.70/4.00 \\
+硕士 \hfill GPA：3.69/4.00 \\
 专业：核科学与技术 \\
 学位论文：低杂波作用下局域参量不稳定性的数值研究 \\
 核心课程：高温等离子体物理、高温等离子体诊断原理 \\
 荣誉奖励：综合二等奖学金（2022、2023年）
 
 \textbf{四川大学} \hfill \textit{2017年9月 -- 2021年6月} \\
-学士 \hfill GPA：3.75/4.00 \\
+学士 \hfill GPA：3.71/4.00 \\
 专业：核工程与核技术 \\
 毕业论文：托卡马克中自举电流对粒子轨道的影响 \\
 核心课程：电磁学与电动力学、原子物理与量子物理、计算物理、数学物理方法、核电子学（含实验）、辐射探测与测量（含实验）、等离子体物理、聚变物理基础 \\
@@ -75,12 +96,14 @@
 \textbf{星环聚能} \hfill \textit{2024年7月 -- 至今} \\
 \textit{物理与控制部}
 
-\begin{rSubsection}{平衡重建与等离子体形状控制}{}{SUNIST-2 球形托卡马克——算法开发、运维与控制实验}{}
+\begin{rSubsection}{平衡重建与等离子体位形控制}{}{SUNIST-2 球形托卡马克——算法开发、运维与控制实验}{}
 \item 开发双环等离子体位形的平衡重建算法。
-\item 开发 SUNIST-2 首个实时平衡重建程序 rtERST，在 $33 \times 65$ 网格上使用96路实时诊断通道的测量数据，实现约 $200\,\mu\mathrm{s}$ 的单次重建周期。
-\item 基于 rtERST 输出，开发并实现 PID 等磁通（Isoflux）形状控制，在 SUNIST-2 偏滤器等离子体中实现初步的边界控制。
+\item 开发 SUNIST-2 首个实时平衡重建程序 rtERST，在单核CPU使用$33 \times 65$ 网格以及96路实时诊断通道的测量数据，实现约 $200\,\mu\mathrm{s}$ 的单次重建周期。
+\item 基于 rtERST 输出，开发PID等磁通位形控制算法并开展实验，在 SUNIST-2 偏滤器等离子体中实现初步的边界控制。
+\item 正在开展打击点扫描控制实验，并优化等磁通控制效果。
 \end{rSubsection}
 
+\Needspace{10\baselineskip}
 \textbf{清华大学} \hfill \textit{2021年9月 -- 2024年6月} \\
 \textit{工程物理系}
 
@@ -105,12 +128,14 @@ Z. Gao, Z.H. Su, \textbf{Z.R. Liu}, Z.K. Huang, J.Y. Han, Z.Y. Liu, ``Kinetic th
 T.Z. Chang, Z.C. Lei, M.H. Yang, Y.H. Luo, Z.B. Cheng, Z.C. Song, \textbf{Z.R. Liu}, J.R. Wang, B.B. Wang, R. Chen, Y. Tan, ``First results of lithium coating experiments in the SUNIST-2 spherical tokamak,'' \textit{Plasma Physics and Controlled Fusion} \textbf{67}, 075023 (2025).
 \end{rSection}
 
-\begin{rSection}{待投稿论文}
-\textbf{Z.R. Liu}, Z.C. Song, Z.B. Cheng, et al., ``The First Real-Time Equilibrium Reconstruction Algorithm and Preliminary Magnetic Control of Plasma Shape on the Spherical Tokamak SUNIST-2.'' \textit{Submission planned before December 1, 2026.}
+\begin{rSection}{已投稿论文}
+\textbf{Z.R. Liu}, Z.C. Song, Z.B. Cheng, et al., ``The First Real-Time Equilibrium Reconstruction Algorithm and Preliminary Magnetic Control of Plasma Shape on the Spherical Tokamak SUNIST-2.'' 已投稿至 \textit{Fusion Engineering and Design}（FED）。
 \end{rSection}
 
 \begin{rSection}{专业技能}
 \textbf{编程语言：} MATLAB、Python。
+
+\textbf{AI Agent：} 可复用skills库的开发与组织。
 \end{rSection}
 
 \end{document}
